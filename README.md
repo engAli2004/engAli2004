@@ -1,6 +1,6 @@
 
 
-# Ali Naserddine
+# ALI NASSER ALDINE
 **Mechanical Engineer | Robotics & Autonomous Systems | Digital Twin Simulation**
 
 [![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314E?logo=ros&logoColor=white)](https://ros.org)
