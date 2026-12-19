@@ -34,6 +34,7 @@ Mechanical engineering specialist in robotics, autonomous systems, and digital t
 | **Robotics & Autonomy** | ROS 2, Gazebo Classic, Digital Twin & Sim-to-Real, Visual Servoing, YOLOv8, SLAM, ESKF/EKF Sensor Fusion, Kalman Filtering, Motion Planning, Minimum-Snap Trajectory Generation, Coverage Planning, Inverse Kinematics, Mobile Manipulation |
 | **Control & Drives** | Model Predictive Control (MPC, CasADi/ipopt), PID, State-Space Control, Sliding-Mode Control, Lyapunov Stability, Luenberger Observers, Sensorless FOC, PWM, PLC/HMI Automation (Siemens Simatic), Industrial Instrumentation (4–20 mA Loops) |
 | **Programming & Simulation** | Python, C++, Embedded C, MATLAB/Simulink, OpenCV, TensorFlow, NumPy, CoppeliaSim, Git/GitHub |
+| **Engineering Analysis** | ANSYS Fluent (RANS, transition modelling, grid convergence/GCI), Abaqus, finite-element methods (static condensation, recursive method), CFD verification & validation |
 | **Embedded & Hardware** | ESP32, Raspberry Pi, ARM/AVR, Arduino, UART/I2C/SPI, SolidWorks, FDM 3D Printing |
 | **Languages** | Arabic (Native), English (IELTS 7.0), French (Fluent), German (Basic) |
 
@@ -48,6 +49,15 @@ Pick-and-place cell on a Hiwonder NexArm 6-axis arm: a Python `match`/`case` sta
 
 - **Results:** 14 trips on the real arm, 28/28 successful transfers; repeatability RP 1.07–1.76 mm and accuracy AP 2.57–3.37 mm relative to the taught stations (ISO 9283 formulas, encoder-based)
 - **Safety:** E-stop, jam, dropped-part, lost-telemetry and workspace checks; 13/13 automated fault-branch tests pass against the built-in simulator
+
+### [Low-Reynolds-Number UAV Airfoils: E387 vs S1223 (CFD)](https://github.com/engAli2004/uav-airfoil-cfd-e387-s1223)
+**`ANSYS Fluent` `Transition SST` `Structured C-mesh` `Grid Convergence Index` `Python`**
+
+2D RANS study of two UAV airfoils at Re = 2 × 10⁵, validated against NASA Langley wind-tunnel data (NASA TM-4062).
+
+- **Model selection by simulation:** five turbulence models compared; fully turbulent models over-predict drag by ~25 %, Transition SST matches lift and drag within 1.5 % and is retained
+- **Verification:** three meshes (50k–200k cells, y⁺ < 1), GCI on drag 4.75 % (observed order 1.85), mass imbalance 4 × 10⁻⁸, first order shown to raise drag by 49 %
+- **Results:** E387 lift within 2 % of NASA over 2–8°, separation bubble at 0.41c–0.65c vs 0.40c–0.62c measured; S1223 gives 1.5–2.9× the lift at ~2× the drag (best L/D 54 vs 65)
 
 ### [UR5 Pick-and-Place Digital Twin](https://github.com/engAli2004/ur5-digital-twin-mpc)
 **`ROS 2 Humble` `Gazebo Classic` `Python/NumPy` `CasADi` `Foxglove Studio`**
@@ -71,6 +81,14 @@ Full digital twin of a hybrid VTOL UAV (4 lift rotors, pusher propeller, fixed w
 - **Aerodynamics:** Custom physics node modeling rotor thrust, body drag (linear + quadratic), wing lift/drag polars with stall model, and pusher propeller
 - **Flight Tests (simulation):** Forward-transition experiments reached 14.1 m/s with the wings carrying 88% of vehicle weight at α = 3.9° (full transition automation in progress); diagnosed 5 controller failures from flight telemetry including mixer saturation and phugoid-stall oscillations
 
+### [Recursive Finite-Element Method for a Periodic Spring](https://github.com/engAli2004/recursive-fem-periodic-spring)
+**`MATLAB` `Abaqus` `Static Condensation` `Python/NumPy` `Team Project`**
+
+Recursive method for periodic structures implemented in MATLAB from the FE equations and checked against Abaqus at every step: each cell is condensed to its 12 edge DOFs and cells are merged two by two, so the system stays 6 × 6 for any length.
+
+- **Accuracy:** cell stiffness matrix matches Abaqus to 3.5 × 10⁻¹⁵; recursive solution matches full Abaqus models to ≤ 10⁻⁶; axial stiffness 25.3/N N/mm
+- **Speed:** ≈ 15 ms for any number of cells; ×60 faster than the full model at 64 cells and ×1190 at 1024 cells
+
 ### [4WD Vision-Guided UGV](https://github.com/engAli2004/ugv-4wd-vision)
 **`ESP32` `YOLOv8` `OpenCV` `SolidWorks` `3D Printing` `Embedded C`**
 
@@ -79,6 +97,14 @@ End-to-end design, fabrication, and deployment of a 4WD skid-steer unmanned grou
 - **Perception:** YOLOv8 person detection → normalized pixel error → proportional control with deadband and static-friction PWM floor; demonstrated real-time person following and pan-tilt tracking
 - **Embedded:** ESP32 real-time firmware with encoder-based PID wheel-speed control, serial command protocol, safety watchdog, and slew-rate current limiting
 - **Reliability:** Diagnosed hardware failures via systematic root-cause analysis — supply brownout (resolved via bulk capacitance + supply isolation), H-bridge voltage-drop torque limits, serial-line faults
+
+### [ESP32 Gravity-Fed Colour Sorting Chute](https://github.com/engAli2004/esp32-colour-sorting-chute)
+**`ESP32` `TCS3200` `State Machine` `Servo Control` `Team Project — Integration & Testing`**
+
+Autonomous chute that detects an object with the colour sensor alone, classifies it by hue after white balance, and sorts red and blue objects with two servos while holding unknown colours at a closed gate.
+
+- **Firmware:** non-blocking 12-state machine (millis), hysteresis presence detection, colour retries, safe states for unknown objects and jams, CSV run logging
+- **Results:** all logged red/blue objects sorted correctly and all other colours held; cycle time 4.823 ± 0.008 s against a 5 s target; diagnosed and fixed false detections on the dark background
 
 ### [Autonomous Guided Vehicle with Scissor Lift](https://github.com/engAli2004/agv-scissor-lift-mechanical)
 **`SolidWorks` `MATLAB/Simulink` `Team Project — Mechanical Lead`**
