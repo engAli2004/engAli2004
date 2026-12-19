@@ -95,7 +95,7 @@ Recursive method for periodic structures implemented in MATLAB from the FE equat
 End-to-end design, fabrication, and deployment of a 4WD skid-steer unmanned ground vehicle. Custom SolidWorks chassis, 12V geared motors with encoders, dual H-bridge drivers, and a 2-axis pan-tilt camera mechanism. Closed the perception-action loop on hardware.
 
 - **Perception:** YOLOv8 person detection → normalized pixel error → proportional control with deadband and static-friction PWM floor; demonstrated real-time person following and pan-tilt tracking
-- **Embedded:** ESP32 real-time firmware with encoder-based PID wheel-speed control, serial command protocol, safety watchdog, and slew-rate current limiting
+- **Embedded:** ESP32 firmware with a serial command protocol, safety watchdog and slew-rate current limiting; encoder PID wheel-speed loop implemented (tuning in progress)
 - **Reliability:** Diagnosed hardware failures via systematic root-cause analysis — supply brownout (resolved via bulk capacitance + supply isolation), H-bridge voltage-drop torque limits, serial-line faults
 
 ### [ESP32 Gravity-Fed Colour Sorting Chute](https://github.com/engAli2004/esp32-colour-sorting-chute)
