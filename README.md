@@ -41,16 +41,24 @@ Mechanical engineering specialist in robotics, autonomous systems, and digital t
 
 ## Selected Engineering Projects
 
+### [NexArm Pick-and-Place Cell](https://github.com/engAli2004/nexarm-pick-and-place)
+**`Python` `ESP32` `Finite State Machine` `Tkinter HMI` `ISO 9283`**
+
+Pick-and-place cell on a Hiwonder NexArm 6-axis arm: a Python `match`/`case` state machine (18 states) supervises the job, an operator HMI shows live state and safety status, and ESP32 firmware executes the motion.
+
+- **Results:** 14 trips on the real arm, 28/28 successful transfers; repeatability RP 1.07–1.76 mm and accuracy AP 2.57–3.37 mm relative to the taught stations (ISO 9283 formulas, encoder-based)
+- **Safety:** E-stop, jam, dropped-part, lost-telemetry and workspace checks; 13/13 automated fault-branch tests pass against the built-in simulator
+
 ### [UR5 Pick-and-Place Digital Twin](https://github.com/engAli2004/ur5-digital-twin-mpc)
 **`ROS 2 Humble` `Gazebo Classic` `Python/NumPy` `CasADi` `Foxglove Studio`**
 
-Complete mechanical-digital-twin pipeline for a 6-DOF UR5 collaborative robot. The system derives Denavit-Hartenberg forward kinematics from first principles, solves geometric inverse kinematics via Damped Least Squares (Levenberg-Marquardt), and validates all trajectories against static torque limits with a safety factor ≥ 2.5 prior to execution. A two-layer multilayer perceptron implemented from scratch in NumPy estimates unknown payload mass from joint torque residuals and adapts the gravity compensation model in real time.
+Complete mechanical-digital-twin pipeline for a 6-DOF UR5 collaborative robot. The system derives Denavit-Hartenberg forward kinematics from first principles, solves geometric inverse kinematics via Damped Least Squares (Levenberg-Marquardt), and checks static joint torques against the UR5 limits with a safety factor of 2.5. A small multilayer perceptron written from scratch in NumPy is trained to estimate payload mass; connecting it to measured joint torques and to the gravity compensation is the next step.
 
 - **Kinematics:** DH-parameter forward kinematics verified against UR5 manufacturer specifications; DLS-IK converges in ≤ 20 iterations with position error &lt; 1×10⁻⁵ m and rotation error &lt; 1×10⁻⁴ rad
 - **Workspace Analysis:** Monte Carlo sampling of 5,000 configurations mapping reachable envelope; Jacobian determinant tracked along all trajectories for singularity avoidance
-- **Mechanical Validation:** Static torque analysis at 3.0 kg payload; all joints pass with FoS = 2.5 against UR5 manufacturer torque limits (Base: 150 Nm, Shoulder: 150 Nm, Elbow: 100 Nm, Wrist: 28 Nm)
-- **Control:** Minimum-snap quintic spline trajectory generation in joint space; PD + gravity compensation controller with CasADi-ready MPC architecture
-- **Neural Estimator:** 32→16→1 MLP trained on 200 synthetic samples (MSE &lt; 0.03); validates at ±0.5 kg on unseen payloads
+- **Mechanical Validation:** Static torque check with a 2 kg payload; all joints pass with FoS = 2.5 against UR5 torque limits (Base: 150 Nm, Shoulder: 150 Nm, Elbow: 100 Nm, Wrist: 28 Nm)
+- **Control:** Minimum-snap quintic spline trajectory generation in joint space; PD + gravity compensation joint controller (MPC planned)
+- **Neural Estimator:** 32→16→1 MLP trained on 200 synthetic samples (training MSE ≈ 0.01; RMSE 0.4–0.5 kg on new synthetic samples)
 - **Deployment:** Single-command launch via `ros2 launch ur5_control ur5_digital_twin.launch.py`; Foxglove telemetry bridge at 10 Hz
 
 ### [VTOL UAV Digital Twin](https://github.com/engAli2004/vtol-digital-twin)
@@ -61,7 +69,7 @@ Full digital twin of a hybrid VTOL UAV (4 lift rotors, pusher propeller, fixed w
 - **State Estimation:** 9-state Error-State Kalman Filter in C++ (Eigen) fusing IMU (100 Hz) and GPS (10 Hz, σ = 0.5 m); achieves 0.15–0.30 m position error versus 0.5 m raw GPS noise
 - **Control:** Cascaded PID attitude controller + receding-horizon MPC (CasADi/ipopt, RK4 dynamics, 10 Hz) with automatic PD fallback and minimum-snap trajectory generation for oscillation-free waypoint tracking
 - **Aerodynamics:** Custom physics node modeling rotor thrust, body drag (linear + quadratic), wing lift/drag polars with stall model, and pusher propeller
-- **Flight Test:** Demonstrated hover-to-cruise transition at 14.1 m/s with wings carrying 88% of vehicle weight at α = 3.9°; diagnosed 5 controller failures from flight telemetry including mixer saturation and phugoid-stall oscillations
+- **Flight Tests (simulation):** Forward-transition experiments reached 14.1 m/s with the wings carrying 88% of vehicle weight at α = 3.9° (full transition automation in progress); diagnosed 5 controller failures from flight telemetry including mixer saturation and phugoid-stall oscillations
 
 ### [4WD Vision-Guided UGV](https://github.com/engAli2004/ugv-4wd-vision)
 **`ESP32` `YOLOv8` `OpenCV` `SolidWorks` `3D Printing` `Embedded C`**
@@ -77,7 +85,7 @@ End-to-end design, fabrication, and deployment of a 4WD skid-steer unmanned grou
 
 Led mechanical design of a 6-member differential-drive AGV project. Responsible for chassis design, MATLAB kinematic modeling, and fabrication.
 
-- **Mechanism:** Engineered a cable-actuated scissor lift for 4–5 kg payloads with 100 mm stroke; corrected a shaft failure via shear analysis and verified FoS ≥ 2.5 at maximum extension
+- **Mechanism:** Engineered a cable-actuated scissor lift with 100 mm stroke; diagnosed a pivot-pin shear failure under a 4 kg load, replaced the PLA pins with steel, and passed the 4 kg re-test
 - **Drive:** Modeled nonlinear PMSM dynamics and implemented state-feedback with integral action to eliminate steady-state speed error; designed a Luenberger observer to estimate rotor speed from electrical signals, removing the need for a physical encoder
 
 ---
