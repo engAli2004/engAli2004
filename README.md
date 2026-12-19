@@ -10,7 +10,7 @@
 [![SolidWorks](https://img.shields.io/badge/SolidWorks-Mechanical_Design-DA291C?logo=dassaultsystemes&logoColor=white)](https://solidworks.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Saint Joseph University of Beirut** | B.Eng. Mechanical Engineering (Expected 2027)  
+**Saint Joseph University of Beirut (USJ-ESIB)** | Bachelor of Engineering in Mechanical Engineering, Mechatronics concentration (Expected 2027)  
 **Location:** Beirut, Lebanon | **Open to:** Remote internships worldwide
 
   [Email](mailto:eng.naserddine2004@gmail.com) · [LinkedIn](https://linkedin.com/in/ali-naserddine)
@@ -106,7 +106,8 @@ Led mechanical design of a 6-member differential-drive AGV project. Responsible 
 
 ## Education & Certifications
 
-**B.Eng. Mechanical Engineering** | Saint Joseph University of Beirut (USJ) | Expected 2027
+**Bachelor of Engineering in Mechanical Engineering, Mechatronics concentration** | Saint Joseph University of Beirut, School of Engineering (USJ-ESIB) | Expected July 2027
+- 5-year engineering program (2 preparatory years + 3-year engineering cycle); French title: *Diplôme d'ingénieur, spécialité génie mécanique, option mécatronique*
 - Relevant Coursework: Linear Control Systems, Mechatronics, Embedded C, Systems Analysis, Robotics
 
 **Certifications**
